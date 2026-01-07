@@ -58,6 +58,7 @@ if have_system
   qapi_all_modules += [
     'acpi',
     'audio',
+    'bloodhound',
     'cryptodev',
     'qdev',
     'pci',
