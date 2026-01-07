@@ -2052,6 +2052,7 @@ foreach k : get_option('trace_backends')
 endforeach
 config_host_data.set_quoted('CONFIG_TRACE_FILE', get_option('trace_file'))
 config_host_data.set_quoted('CONFIG_TLS_PRIORITY', get_option('tls_priority'))
+config_host_data.set('CONFIG_BLOODHOUND', get_option('bloodhound'))
 if iasl.found()
   config_host_data.set_quoted('CONFIG_IASL', iasl.full_path())
 endif
@@ -3393,6 +3394,12 @@ subdir('crypto')
 subdir('ui')
 subdir('hw')
 subdir('gdbstub')
+
+# Bloodhound deterministic execution support
+if get_option('bloodhound')
+  message('Bloodhound deterministic execution enabled')
+  subdir('bloodhound')
+endif
 
 if enable_modules
   libmodulecommon = static_library('module-common', files('module-common.c') + genh, pic: true, c_args: '-DBUILD_DSO')

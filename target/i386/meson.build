@@ -22,6 +22,16 @@ i386_system_ss.add(files(
 ))
 i386_system_ss.add(when: 'CONFIG_SEV', if_true: files('sev.c'), if_false: files('sev-sysemu-stub.c'))
 
+# Bloodhound deterministic execution support (always included for now)
+i386_system_ss.add(files(
+  '../../bloodhound/determinism.c',
+  '../../bloodhound/time.c',
+  '../../bloodhound/random.c',
+  '../../bloodhound/io.c',
+  '../../bloodhound/snapshot.c',
+  '../../bloodhound/hypercall.c',
+))
+
 i386_user_ss = ss.source_set()
 
 subdir('kvm')
